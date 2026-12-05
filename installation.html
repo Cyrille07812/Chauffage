@@ -333,6 +333,7 @@ ol.how li{margin:4px 0}
 .q1warn{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:#fdecea;border:1px solid #e3a49c;color:#8a2a1f;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stui select{font:16px Barlow,sans-serif;padding:6px 8px;border:1px solid #b9c0c7;border-radius:6px;min-width:240px}
 .tpnext{display:block;width:100%;margin:0 0 12px;padding:14px 18px;border:3px solid #c0392b;border-radius:10px;background:#bfe0ff;color:#c00000;font:700 20px Barlow,sans-serif;cursor:pointer;animation:tpnx 1.2s ease-in-out infinite alternate}.tpnext:hover{background:#9fd0ff}@keyframes tpnx{from{box-shadow:0 0 0 0 rgba(192,57,43,.5)}to{box-shadow:0 0 0 6px rgba(192,57,43,0)}}
 .hdfs{position:relative}.appfs{position:absolute;top:0;right:0;z-index:2;background:#1b1d20;color:#fff;border-color:#1b1d20}.appfs:hover{background:#33373c}.hdfs h1{padding-right:170px}@media(max-width:640px){.appfs{position:static;margin-bottom:10px}.hdfs h1{padding-right:0}}
+#zmTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;background:#1b1d20;color:#fff;padding:8px 14px;border-radius:8px;font:600 15px Barlow,sans-serif;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 </style></head><body>
 
 <header class="band"><div class="wrap hdfs">
@@ -2272,6 +2273,20 @@ let TPAV=null;
 $('tpWin').addEventListener('pointerdown',e=>{const d=e.target.closest('#tpav');if(!d||TP.res.bal)return;e.preventDefault();d.setPointerCapture(e.pointerId);TPAV={a:avAng(e,d),p:TP.pre[TP.win],el:d}});
 $('tpWin').addEventListener('pointermove',e=>{if(!TPAV)return;let a=avAng(e,TPAV.el),da=a-TPAV.a;if(da>180)da-=360;if(da<-180)da+=360;TPAV.a=a;TPAV.p=Math.max(1,Math.min(9,TPAV.p-da/34.75));const g=$('tpavr');if(g)g.setAttribute('transform',`rotate(${av9Rot(TPAV.p).toFixed(1)} 118 115)`);const o=$('tpavv');if(o)o.textContent=fr(Math.round(TPAV.p*2)/2,1).replace(',0','')});
 $('tpWin').addEventListener('pointerup',()=>{if(!TPAV)return;TP.pre[TP.win]=Math.round(TPAV.p*2)/2;TPAV=null;tpRender()});
+/* ---------- zoom de chaque écran : Ctrl + roulette (ou pincement du pavé tactile), Ctrl + 0 pour revenir à 100 % ---------- */
+{const ZM=new Map();let zt=null;
+ const host=t=>{for(const o of document.querySelectorAll('.ov,.whov'))if(!o.hidden&&o.contains(t))return o;
+  const op=[...document.querySelectorAll('.ov,.whov')].filter(o=>!o.hidden);return op.length?op[op.length-1]:document.body};
+ const parts=h=>h===document.body?[...h.querySelectorAll(':scope>header,:scope>section')]:h.classList.contains('whov')?[...h.querySelectorAll(':scope>.whbox')]:[...h.children].filter(c=>getComputedStyle(c).position!=='fixed');
+ const tip=z=>{let t=$('zmTip');if(!t){t=document.createElement('div');t.id='zmTip';document.body.appendChild(t)}t.textContent=`Zoom ${Math.round(z*100)} %  ·  Ctrl + 0 : 100 %`;t.hidden=false;clearTimeout(zt);zt=setTimeout(()=>t.hidden=true,1400)};
+ const apply=(h,z)=>{const ps=parts(h);ps.forEach(c=>{c.style.zoom='';c.style.width='';c.style.maxWidth=''});
+  if(Math.abs(z-1)<.01){ZM.delete(h);tip(1);return}ZM.set(h,z);
+  const ws=ps.map(c=>c.getBoundingClientRect().width);ps.forEach((c,i)=>{c.style.width=ws[i]+'px';c.style.maxWidth='none';c.style.zoom=z});tip(z);
+  window.dispatchEvent(new Event('resize'))};
+ window.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const h=host(e.target),z0=ZM.get(h)||1,
+  z=Math.min(3,Math.max(.5,Math.round(z0*Math.exp(-e.deltaY*(e.deltaMode?0.033:0.001))*100)/100));if(z!==z0)apply(h,z)},{passive:false});
+ window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='0')){const h=host(document.activeElement||document.body);if(ZM.has(h)){e.preventDefault();apply(h,1)}}});
+ window.TPZOOM={apply,ZM};}
 window.TPDBG={ELEVES,tpHash,STU,TPFORM,tpSend,tpResult,tp2Q,tp2S,tp2Val,tp1Q,tp1Score,tp1RadOk,TPDN,tpReq,tpPath,TPNET,TPN,tpQd,tpDT,tpLoss,TPU,get R(){return R},get S(){return S},tpTmin,tpLim,tpRegOpt,tpRad1,tpP2,get TP(){return TP},TPX,tpReset,tpNeedR,tpQD,tpIdx,tpNeed,tpTxt,tpBest,tpP,tpReco,tpSim,tpSolve,tpSet,tpRender,tpDo,tpGo};
 
 }
