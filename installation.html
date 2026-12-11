@@ -1202,7 +1202,7 @@ function allRads(T,w){const N=S.N,rows=Math.ceil(N/ARP),cols=Math.min(N,ARP);let
  return s}
 /* zone libre du schéma, à gauche des radiateurs 5 et 6 (sous le vase) : point d'ancrage des fiches robinet / té */
 function arAnchor(){const sv=$('sch'),m=sv.getScreenCTM(),vb=sv.viewBox.baseVal;return{x:30*m.a+m.e,y:612*m.d+m.f,w:(860-30)*m.a,bot:Math.min(innerHeight-6,vb.height*m.d+m.f-4)}}
-const arPlace=(el,a)=>{const h=el.offsetHeight;el.style.left=a.x+'px';el.style.top=Math.max(8,Math.min(a.y+4,a.bot-h))+'px'};
+const arPlace=(el,a)=>{const h=el.offsetHeight;el.style.left=Math.max(8,innerWidth-el.offsetWidth-12)+'px';el.style.top=Math.max(8,Math.min(a.y+4,a.bot-h))+'px'};
 function updAR(r){const set=(id,t)=>{const e=$(id);if(e)e.textContent=t},per=r.th.per||[];for(let i=0;i<S.N;i++){const p=per[i];if(!p)continue;const rr=radsOf(S)[i]||{};
   set('arq'+i,fr(p.q*1000,0)+' l/h');set('arp'+i,fr(p.phi,0)+' W');set('arta'+i,fr(p.Ta,1)+' °C');
   set('artv'+i,'tête '+rLab(Tr(p.hs))+(isAQ()?' · AQ '+fr(aqN(rr)*10,0)+' l/h':' · prér. '+(rr.pre??S.pre)));set('arte'+i,teTxt(rr.te??S.te,S.teD).replace(' (tout ouvert)',''));
@@ -1899,10 +1899,11 @@ function rsTipHTML(){const{k,i}=RSTIP,r=radsOf(S)[i]||{},q=(R.qs||[])[i]??R.q,b=
  <table><tr><th>Tours</th>${g.tab.map(([a])=>`<td${(a==='T.A.'?t>=g.ta-1e-9:Math.abs(a-t)<1e-6)?' class="on"':''}>${typeof a==='number'?fr(a,a%1?2:0):a}</td>`).join('')}</tr><tr><th>Kv</th>${g.tab.map(([,v])=>`<td>${fr(v,2)}</td>`).join('')}</tr></table>
  <dl><dt>Réglage</dt><dd>${teTxt(t,S.teD)}</dd><dt>Kv</dt><dd>${fr(b.ke,2)} m³/h</dd><dt>Débit radiateur</dt><dd>${fr(q*1000,0)} l/h</dd><dt>Δp té</dt><dd>${fr((q/b.ke)**2*1000,0)} mbar</dd></dl>`}
 function rsTipUpd(){const tip=$('rsTip');if(!RSTIP||tip.hidden||!R)return;tip.innerHTML=rsTipHTML()}
-function rsTipShow(el){const tip=$('rsTip');RSTIP={k:el.dataset.rv,i:+el.dataset.i};tip.hidden=false;tip.innerHTML=rsTipHTML();tip.classList.toggle('arc',AR());if(AR()){arPlace(tip,arAnchor());return}
+function rsTipShow(el){const tip=$('rsTip');RSTIP={k:el.dataset.rv,i:+el.dataset.i};tip.style.cssText='';delete tip.dataset.pin;delete tip.dataset.sc;tip.hidden=false;tip.innerHTML=rsTipHTML();tip.classList.toggle('arc',AR());if(AR()){arPlace(tip,arAnchor());return}
  const card=el.closest('.rsc'),a=(card||el).getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
  /* la fiche se place à côté de la carte du radiateur réglé, pour laisser voir la pièce et les thermomètres d'entrée / sortie */
- let x,y=a.top;if(a.right+12+w<=innerWidth-8)x=a.right+12;else if(a.left-12-w>=8)x=a.left-12-w;else{x=Math.max(8,Math.min(innerWidth-w-8,a.left));y=a.bottom+8>innerHeight-h-8?Math.max(8,a.top-h-8):a.bottom+8}
+ /* toujours du même côté : à droite de l'écran */
+ let x=Math.max(8,innerWidth-w-12),y=a.top;
  y=Math.max(8,Math.min(innerHeight-h-8,y));tip.style.left=x+'px';tip.style.top=y+'px'}
 $('rsGrid').addEventListener('pointerover',e=>{const el=e.target.closest('[data-rv]');if(!el)return;clearTimeout(rsHide);if(!RSTIP||RSTIP.k!==el.dataset.rv||RSTIP.i!==+el.dataset.i||$('rsTip').hidden)rsTipShow(el)});
 $('rsGrid').addEventListener('pointerout',e=>{if(e.target.closest('[data-rv]'))rsHide=setTimeout(()=>{$('rsTip').hidden=true},900)});
@@ -2830,7 +2831,7 @@ function tpWhSet(key,t){t=Math.max(0,Math.min(4,t));if(key==='m'){if(tpLk())retu
  document.addEventListener('keydown',e=>{const sv=e.target.closest&&e.target.closest('svg[data-tpwh]');if(!sv)return;const d={ArrowRight:.1,ArrowUp:.1,ArrowLeft:-.1,ArrowDown:-.1}[e.key];if(!d)return;e.preventDefault();const key=sv.dataset.tpwh;if(tpWhSet(key,Math.round((tpWhGet(key)+d)*100)/100)){tpRender();const n=document.querySelector(`svg[data-tpwh="${key}"]`);n&&n.focus()}})}
 
 /* ---------- fenêtre de réglage d'un radiateur (équilibrage) ---------- */
-function tpWin(){const w=$('tpWin');w.classList.remove('sdwin');if(TP.win==null||(TP.st!==4&&TP.win!=='sd'&&TP.win!=='mano'&&TP.win!=='circ'&&!(typeof TP.win==='string'&&TP.win.startsWith('hd')&&tpHdOn()))||![4,5,6].includes(TP.st)||((TP.win==='mano'||TP.win==='circ')&&TP.st===4)){w.hidden=true;return}if(typeof TP.win==='string'&&TP.win.startsWith('hd')){tpHdWin(w,+TP.win.slice(2));return}if(TP.win==='circ'){tpCircWin(w);return}if(TP.win==='sd'){tpSdWin(w);return}if(TP.win==='mano'){tpManoWin(w);return}if(TP.win==='m'){tpMsWin(w);return}const R=TP.sim,lock=tpLk(),Tm=TP.v===1&&TP.bm==='T',g=GIA['12'];
+function tpWin(){const w=$('tpWin');w.classList.remove('sdwin');if(w.dataset.k!==String(TP.win)+(TP.wk||'')){w.dataset.k=String(TP.win)+(TP.wk||'');w.style.cssText='';delete w.dataset.pin;delete w.dataset.sc}if(TP.win==null||(TP.st!==4&&TP.win!=='sd'&&TP.win!=='mano'&&TP.win!=='circ'&&!(typeof TP.win==='string'&&TP.win.startsWith('hd')&&tpHdOn()))||![4,5,6].includes(TP.st)||((TP.win==='mano'||TP.win==='circ')&&TP.st===4)){w.hidden=true;return}if(typeof TP.win==='string'&&TP.win.startsWith('hd')){tpHdWin(w,+TP.win.slice(2));return}if(TP.win==='circ'){tpCircWin(w);return}if(TP.win==='sd'){tpSdWin(w);return}if(TP.win==='mano'){tpManoWin(w);return}if(TP.win==='m'){tpMsWin(w);return}const R=TP.sim,lock=tpLk(),Tm=TP.v===1&&TP.bm==='T',g=GIA['12'];
  const bt=(f,d,l)=>`<button type="button" class="btn" data-tpw="${f}" data-d="${d}" aria-label="${l}" ${lock?'disabled':''}>${d>0?'+':'−'}${f==='pre'||f==='te'?'':Math.abs(d)===.25?'¼':fr(Math.abs(d),Math.abs(d)%1?1:0)}</button>`;
  if(typeof TP.win==='string'){const bi=+TP.win.slice(1),t=TP.bs[bi],rs=tpBr(bi),Qb=rs.reduce((a,r)=>a+R.qs[r],0),dn=tpBdn(),cf=isCF(dn);w.classList.remove('tpl2');
   const sel=`<p class="rsl">Vanne des deux départs</p><div class="seg">${[[10,'TA-STAD DN 10'],['cf20','iDROSET CF 3/4″']].map(([v,l])=>`<button type="button" data-tpw="bvt" data-val="${v}" aria-pressed="${String(dn)===String(v)}" ${lock?'disabled':''}>${l}</button>`).join('')}</div>`;
