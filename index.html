@@ -684,7 +684,7 @@ body:not(.vsok) #manoIcon,body:not(.vsok) #clefIcon,body:not(.vsok) #moletteIcon
 <svg id="wheel" viewBox="0 0 300 300" aria-label="Volant de réglage : tourner vers la gauche (OPEN) pour ouvrir"></svg>
 <div>
 <svg id="vside" viewBox="0 0 260 150" style="width:100%;max-width:300px" aria-hidden="true"></svg>
-<div class="hb"><button type="button" class="btn" data-d="-1">−1 tour</button><button type="button" class="btn" data-d="-0.1">−0,1</button><button type="button" class="btn" data-d="0.1">+0,1</button><button type="button" class="btn" data-d="1">+1 tour</button></div>
+<div class="hb"><button type="button" class="btn" data-d="-0.1">−0,1</button><button type="button" class="btn" data-d="-0.01">−0,01</button><button type="button" class="btn" data-d="0.01">+0,01</button><button type="button" class="btn" data-d="0.1">+0,1</button></div>
 <label class="rg" for="hw">Position du volant <output id="o_hw"></output></label><input type="range" id="hw" min="0" max="4" step="0.01">
 <label style="font-size:14px;display:block;margin-top:6px"><input type="checkbox" id="showReal"> afficher les valeurs réelles (corrigé)</label>
 <p class="real" id="realTxt" hidden></p>
@@ -3914,7 +3914,7 @@ const trvF=(o,q,c)=>({...c,foot:trvFoot(o,q)});
   const q=sel(el);stop();SUP=false;RT=setTimeout(()=>{RI=setInterval(()=>{const c=el.isConnected?el:document.querySelector(q);if(!c||c.disabled){stop();return}SUP=true;c.dispatchEvent(new MouseEvent('click',{bubbles:true}))},110)},450)},true);
  ['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,()=>{stop();setTimeout(()=>{SUP=false},60)},true));window.addEventListener('blur',stop);
  document.addEventListener('click',e=>{if(SUP&&e.isTrusted){SUP=false;e.stopImmediatePropagation();e.preventDefault()}},true)}
-window.TPDBG={tpTret,tpOpenR,tpNetT,tpIdxTn,tpNetTw,tpRatio,tpIdxQ,tpNetQw,tpBr,tpMs,t4:()=>T4,t4Sim,t4Eq,t4Tdep,sdRender:()=>sdRender(),recalc:()=>recalc(),setSchema:n=>setSchema(n),aqDp,vDp,TPNET,tpAopt,tpSdA,tpAref,tpRng,tpWm,tpRecoT,tpIdxT,tpOpenT,tpTos,tpBsl,tpTo,tpTin,tpDesign,get TPc(){return TP},tp1Best,tp1Need,TP1K,getS:()=>S,getR:()=>R,BOIL,ELEVES,tpHash,STU,TPFORM,tpSend,tpResult,tp2Q,tp2S,tp2Val,tp1Q,tp1Score,tp1RadOk,TPDN,tpReq,tpPath,TPNET,TPN,tpQd,tpDT,tpLoss,TPU,get R(){return R},get S(){return S},tpTmin,tpLim,tpRegOpt,tpRad1,tpP2,get TP(){return TP},TPX,tpReset,tpNeedR,tpQD,tpIdx,tpNeed,tpTxt,tpBest,tpP,tpReco,tpSim,tpSolve,tpSet,tpRender,tpDo,tpGo};
+window.TPDBG={get T4Q(){return T4Q},t4Chk:k=>t4Chk(k),get TPT(){return TPT},get TPH(){return TPH},get CH_NE(){return CH_NE},t4Render:()=>t4Render(),tpTret,tpOpenR,tpNetT,tpIdxTn,tpNetTw,tpRatio,tpIdxQ,tpNetQw,tpBr,tpMs,t4:()=>T4,t4Sim,t4Eq,t4Tdep,sdRender:()=>sdRender(),recalc:()=>recalc(),setSchema:n=>setSchema(n),aqDp,vDp,TPNET,tpAopt,tpSdA,tpAref,tpRng,tpWm,tpRecoT,tpIdxT,tpOpenT,tpTos,tpBsl,tpTo,tpTin,tpDesign,get TPc(){return TP},tp1Best,tp1Need,TP1K,getS:()=>S,getR:()=>R,BOIL,ELEVES,tpHash,STU,TPFORM,tpSend,tpResult,tp2Q,tp2S,tp2Val,tp1Q,tp1Score,tp1RadOk,TPDN,tpReq,tpPath,TPNET,TPN,tpQd,tpDT,tpLoss,TPU,get R(){return R},get S(){return S},tpTmin,tpLim,tpRegOpt,tpRad1,tpP2,get TP(){return TP},TPX,tpReset,tpNeedR,tpQD,tpIdx,tpNeed,tpTxt,tpBest,tpP,tpReco,tpSim,tpSolve,tpSet,tpRender,tpDo,tpGo};
 
 }
 </script>
