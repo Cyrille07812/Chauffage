@@ -624,7 +624,7 @@ body:not(.vsok) #manoIcon,body:not(.vsok) #clefIcon,body:not(.vsok) #moletteIcon
 <p class="note">L'animation est accélérée pour les faibles vitesses : seule la forme de l'écoulement compte.</p></div></div>
 </div></div>
 <div id="vsOv" class="ov lt" hidden role="dialog" aria-modal="true" aria-labelledby="vsTitle">
-<div class="ovbar"><h2 id="vsTitle">Vase d'expansion et soupape de sécurité</h2><button type="button" class="btn" id="vsClose">Fermer</button></div>
+<div class="ovbar"><h2 id="vsTitle">Vase d'expansion</h2><button type="button" class="btn" id="vsClose">Fermer</button></div>
 <div class="wrap"><div class="vsg"><div class="vsl">
 <fieldset><legend>Installation</legend>
 <label class="rg" for="vsP">Puissance installée <output id="vs_oP"></output></label><input type="range" id="vsP" min="2" max="60" step="0.5">
@@ -3396,7 +3396,7 @@ function vsBub(t,x,y){const pic=$('vsPic'),svg=pic.querySelector('svg');if(!svg)
  const vb=svg.viewBox.baseVal,w=svg.getBoundingClientRect().width/pic.getBoundingClientRect().width*pic.offsetWidth,sc=w/vb.width;
  b.innerHTML='<b>⚠</b> '+String(t).replace(/<[^>]*>/g,'');b.style.left=(pic.offsetLeft+(x-vb.x)*sc+30)+'px';b.style.top=(pic.offsetTop+(y-vb.y)*sc+45)+'px';b.hidden=false;b.style.opacity=1;
  clearTimeout(vsBub.t);vsBub.t=setTimeout(()=>{b.style.opacity=0;setTimeout(()=>b.hidden=true,400)},6000)}const VSTOOLIMG={get mano(){return`<img src="${PHOTO.manov}" width="70" alt="" style="display:block">`},get pump(){return`<img src="${PHOTO.pompe}" width="110" alt="">`},get cle(){return`<img src="${PHOTO.cle10}" width="110" alt="">`},get mol(){return`<img src="${PHOTO.mol}" width="110" alt="">`},get hose(){return HOSESVG(130,92)}};
-function openVs(){document.body.classList.add('vsok');$('vsOv').classList.toggle('tp5',T5ON||T7ON);$('vsOv').classList.toggle('tp6',T6ON);$('vsTitle').textContent=T7ON?'TP Découvertes · Vase d\'expansion':T5ON?'TP5 · Vase d\'expansion':T6ON?'TP6 · Vase d\'expansion':'Vase d\'expansion et soupape de sécurité';try{const o=VS();if(!T5ON&&!T6ON&&BOIL.on&&o.v1&&R&&R.th&&isFinite(R.th.To))o.T=Math.round(R.th.To)}catch(_){}document.querySelectorAll('#vsOv [data-img]').forEach(i=>{i.src=PHOTO[i.dataset.img]});document.querySelectorAll('#vsOv .hzic').forEach(e=>{e.innerHTML=HOSESVG(44,31)});document.querySelectorAll('#vsOv .hzic3').forEach(e=>{e.innerHTML=HANDSVG(40)});stopAnim();const o=VS();$('vsOv').hidden=false;document.body.style.overflow='hidden';
+function openVs(){document.body.classList.add('vsok');$('vsOv').classList.toggle('tp5',T5ON||T7ON);$('vsOv').classList.toggle('tp6',T6ON);$('vsTitle').textContent=T7ON?'TP Découvertes · Vase d\'expansion':T5ON?'TP5 · Vase d\'expansion':T6ON?'TP6 · Vase d\'expansion':'Vase d\'expansion';try{const o=VS();if(!T5ON&&!T6ON&&BOIL.on&&o.v1&&R&&R.th&&isFinite(R.th.To))o.T=Math.round(R.th.To)}catch(_){}document.querySelectorAll('#vsOv [data-img]').forEach(i=>{i.src=PHOTO[i.dataset.img]});document.querySelectorAll('#vsOv .hzic').forEach(e=>{e.innerHTML=HOSESVG(44,31)});document.querySelectorAll('#vsOv .hzic3').forEach(e=>{e.innerHTML=HANDSVG(40)});stopAnim();const o=VS();$('vsOv').hidden=false;document.body.style.overflow='hidden';
  $('vsEm').innerHTML=Object.entries(VSEM).map(([k,[n,r]])=>`<option value="${k}">${n} (${r} l/kW)</option>`).join('');$('vsTn').innerHTML=[30,40,50,60,70,80,90,100,110].map(t=>`<option value="${t}">${t} °C (${fr(vsDil(t),2)} %)</option>`).join('');$('vsM').dataset.key='';vsUpd();$('vsClose').focus()}
 function closeVs(){$('vsOv').hidden=true;document.body.style.overflow='';try{sync();rebuild()}catch(_){}}
 {const ov=$('vsOv');$('vsClose').onclick=closeVs;
@@ -3713,7 +3713,7 @@ document.addEventListener('click',e=>{const v=e.target.closest&&e.target.closest
   ['pump',()=>`<img src="${PHOTO.pompe}" alt="">`,'Pompe de gonflage','regonflage du vase',()=>vsTool('pump','Retirez le bouchon noir sous le vase, puis faites glisser la pompe (ligne « Outils ») sur la valve en laiton.')],
   ['testo',()=>`<img src="${PHOTO.testo}" alt="">`,'Thermomètre testo 922','températures de départ et de retour',()=>{$('tsOv').hidden=false;ttLcd()}],
   ['fluke',()=>`<img src="${PHOTO.fluke}" alt="">`,'Pince multimètre Fluke 325','V, Ω, µF, A, température',()=>{$('fkOv').hidden=false;flLcd()}],
-  ['vase',()=>`<img src="${PHOTO.vase}" alt="">`,'Vase d\'expansion et soupape','calcul, réglage et contrôle',()=>openVs()]];
+  ['vase',()=>`<img src="${PHOTO.vase}" alt="">`,'Vase d\'expansion','calcul, réglage et contrôle',()=>openVs()]];
  const close=()=>{m.hidden=true};
  document.addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,select,[contenteditable]'))return;e.preventDefault();
   m.innerHTML=`<div class="ctxh">Outils et appareils de mesure</div>`+items.filter(x=>document.body.classList.contains('vsok')||!['mano','cle','mol','hose','pump'].includes(x[0])).map(([k,ic,n,d])=>`<button type="button" role="menuitem" data-ctx="${k}"><span class="ctxi">${ic()}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('');
